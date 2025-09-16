@@ -1,0 +1,29 @@
+-- ANONYMOUS BLOCK 1
+
+SET SERVEROUTPUT ON
+SET VERIFY OFF
+
+ACCEPT vid PROMPT 'Enter Vehicle ID: '
+ACCEPT new_status PROMPT 'Enter new availability status (Y/N): '
+
+DECLARE
+v_vid		NUMBER;
+v_status	CHAR;
+
+BEGIN
+v_vid := TO_NUMBER('&vid');
+v_status := UPPER('&new_status');
+
+-- Call the procedure
+UpdateVehicleAvailability(v_vid, v_status);
+    
+DBMS_OUTPUT.PUT_LINE('Vehicle availability successfully updated.');
+
+EXCEPTION
+WHEN VALUE_ERROR THEN
+	DBMS_OUTPUT.PUT_LINE('Error: Please enter valid inputs.');
+WHEN OTHERS THEN
+	DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+
+END;
+/

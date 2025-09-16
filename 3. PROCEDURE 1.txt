@@ -1,0 +1,19 @@
+-- 1. This procedure updates the availability status of a vehicle when a rental is completed. It accepts the vehicle_id and the desired availability status as inputs and ensures the update occurs only if the vehicle_id exists in the database.
+
+-- PROCEDURE 1
+CREATE OR REPLACE PROCEDURE UpdateVehicleAvailability(vid NUMBER, new_status CHAR)
+
+IS
+
+BEGIN
+
+UPDATE VEHICLE
+SET availability = new_status
+WHERE vehicle_id = vid;
+    
+IF SQL%ROWCOUNT = 0 THEN
+	RAISE_APPLICATION_ERROR(-20001, 'Error: Vehicle ID does not exist.');
+END IF;
+
+END;
+/ 

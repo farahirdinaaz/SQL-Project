@@ -1,0 +1,7 @@
+-- 3. Deletion 
+--Delete all vehicles that have never been rented.
+
+DELETE FROM VEHICLE
+WHERE VEHICLE_ID NOT IN (
+    SELECT DISTINCT VEHICLE_ID FROM RENTAL
+);

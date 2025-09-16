@@ -1,0 +1,7 @@
+-- 2. Updating
+-- Mark payments as 'overdue' if they are unpaid or past the due date.
+
+ALTER TABLE PAYMENT ADD PAYMENT_STATUS VARCHAR2(10);
+UPDATE PAYMENT
+SET PAYMENT_STATUS = 'OVERDUE'
+WHERE (PAYMENT_DATE IS NULL OR PAYMENT_DATE > DUE_DATE);

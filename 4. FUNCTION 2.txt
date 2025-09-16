@@ -1,0 +1,32 @@
+-- 2. This function determines the loyalty status of a customer based on their total spending. It takes the customer’s ID as an input and calculates the total amount they have spent. One of the following loyalty statuses is assigned to the consumer by the function based on this spending:
+
+-- Platinum: For clients who have spent at least $2,000.
+-- Gold: For clients who have spent $1000 to $1999.
+-- Silver: For clients who have spent $500 to $999.
+-- Bronze: For clients who have spent under $500.
+
+-- FUNCTION 2
+
+CREATE OR REPLACE FUNCTION CustomerLoyalty(cid NUMBER, v_total_spending OUT NUMBER)
+RETURN VARCHAR2 
+IS
+v_loyalty_status 	VARCHAR2(20);
+
+BEGIN
+
+SELECT SUM(total_price)
+INTO v_total_spending
+FROM payment JOIN rental USING (rental_id) JOIN customer USING (customer_id)
+WHERE customer_id = cid
+GROUP BY customer_id;
+    
+IF v_total_spending >= 2000 THEN v_loyalty_status := 'Platinum'; 
+ELSIF v_total_spending >= 1000 THEN v_loyalty_status := 'Gold'; 
+ELSIF v_total_spending >= 500 THEN v_loyalty_status := 'Silver'; 
+ELSE v_loyalty_status := 'Bronze'; 
+END IF;
+
+RETURN v_loyalty_status;
+
+END;
+/

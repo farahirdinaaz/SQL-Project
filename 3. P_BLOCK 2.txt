@@ -1,0 +1,23 @@
+-- ANONYMOUS BLOCK 2
+SET SERVEROUTPUT ON
+SET VERIFY OFF
+
+ACCEPT vid PROMPT 'Enter Vehicle ID: '
+
+DECLARE
+v_vid		NUMBER;
+
+BEGIN
+v_vid := TO_NUMBER('&vid');
+    
+-- Call the procedure
+CalculateMaintenanceCost(v_vid);
+
+EXCEPTION
+WHEN VALUE_ERROR THEN
+        DBMS_OUTPUT.PUT_LINE('Error: Please enter a valid Vehicle ID.');
+WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+
+END;
+/

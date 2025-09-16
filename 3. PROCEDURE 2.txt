@@ -1,0 +1,28 @@
+-- 2. This procedure calculates the total maintenance cost for a specific vehicle and displays the result. It accepts the vehicle_id as input and sums the maintenance_price from the MAINTENANCE table.
+
+-- PROCEDURE 2
+CREATE OR REPLACE PROCEDURE CalculateMaintenanceCost(vid NUMBER)
+
+IS
+total_cost	NUMBER;
+
+BEGIN
+SELECT SUM(maintenance_price)
+INTO total_cost
+FROM MAINTENANCE
+WHERE vehicle_id = vid;
+
+-- Handle the case where no rows are found
+IF total_cost IS NULL THEN
+	DBMS_OUTPUT.PUT_LINE('Error: No maintenance records found for Vehicle ID ' || vid || '.');
+ELSE
+        DBMS_OUTPUT.PUT_LINE('Total Maintenance Cost for Vehicle ID ' || vid || ': $' || total_cost);
+END IF;
+
+
+EXCEPTION
+WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+
+END;
+/

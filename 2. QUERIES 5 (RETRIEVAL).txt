@@ -1,0 +1,7 @@
+-- 5. Retrieval
+-- List all customers who have rented vehicles more than once, along with their rental count.
+
+SELECT CUSTOMER_ID, CUSTOMER_NAME, COUNT(RENTAL_ID) AS RENTAL_COUNT
+FROM CUSTOMER JOIN RENTAL USING(CUSTOMER_ID)
+GROUP BY CUSTOMER_ID, CUSTOMER_NAME
+HAVING COUNT(RENTAL_ID) > 1;

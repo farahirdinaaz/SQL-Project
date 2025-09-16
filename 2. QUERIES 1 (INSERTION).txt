@@ -1,0 +1,4 @@
+-- 1. Insertion
+--A new staff named Amila Sofea has joined the company. She has been hired as a Sales Assistant. Her phone number is 011-2039782, and she has been assigned the staff ID number 11."
+
+INSERT INTO STAFF VALUES (11, 'Amila Sofea', 'Sales Assistant', '011-2039782');

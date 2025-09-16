@@ -1,0 +1,28 @@
+-- 1. This function checks whether a given vehicle is available for rent based on its status in the database. It accepts the vehicle’s ID as input and returns a message indicating its availability status.
+
+-- Available: The vehicle is ready for new rental requests.
+-- Unavailable: Sorry...The vehicle is currently rented.
+
+-- FUNCTION 1
+
+CREATE OR REPLACE FUNCTION Availability(vid NUMBER)
+RETURN VARCHAR2 
+IS
+v_avail          CHAR(1);
+v_avail_status   VARCHAR2(70);
+
+BEGIN
+
+SELECT availability 
+INTO v_avail
+FROM VEHICLE
+WHERE vehicle_id = vid;
+
+CASE WHEN v_avail = 'Y' THEN v_avail_status := 'The vehicle is ready for new rental requests.';
+ELSE v_avail_status := 'Sorry...The vehicle is currently rented.';
+END CASE;
+
+RETURN v_avail_status;
+
+END;
+/ 
